@@ -11,14 +11,16 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Unzip project
+      - name: Unzip project and set compileSdk 36
         run: |
           ZIP_FILE=$(ls MultiAIWorkspace*.zip | head -n 1)
           echo "Found ZIP: $ZIP_FILE"
           unzip -o "$ZIP_FILE"
+          sed -i 's/compileSdk = 35/compileSdk = 36/g' MultiAIWorkspace/app/build.gradle.kts
+          echo "android.suppressUnsupportedCompileSdk=36" >> MultiAIWorkspace/gradle.properties
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
