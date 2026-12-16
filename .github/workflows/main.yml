@@ -11,13 +11,12 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Unzip project and set compileSdk 36
+      - name: Unzip project and pin compatible GeckoView
         run: |
           ZIP_FILE=$(ls MultiAIWorkspace*.zip | head -n 1)
           echo "Found ZIP: $ZIP_FILE"
           unzip -o "$ZIP_FILE"
-          sed -i 's/compileSdk = 35/compileSdk = 36/g' MultiAIWorkspace/app/build.gradle.kts
-          echo "android.suppressUnsupportedCompileSdk=36" >> MultiAIWorkspace/gradle.properties
+          sed -i 's/162.0.20261204170453/136.0.20250310180126/g' MultiAIWorkspace/app/build.gradle.kts
 
       - name: Set up JDK 17
         uses: actions/setup-java@v5
